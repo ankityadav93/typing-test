@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Test - Hindi & English</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Typing Master</h1>
+
+        <!-- Setup Screen -->
+        <div class="setup-screen active">
+            <div class="option-group">
+                <label>Select Language:</label>
+                <div class="btn-group" id="languageGroup">
+                    <button class="btn active" data-value="english">English</button>
+                    <button class="btn" data-value="hindi">हिंदी (Hindi)</button>
+                </div>
+            </div>
+
+            <div class="option-group">
+                <label>Select Time Duration:</label>
+                <div class="btn-group" id="timeGroup">
+                    <button class="btn active" data-value="60">1 Minute</button>
+                    <button class="btn" data-value="120">2 Minutes</button>
+                    <button class="btn" data-value="300">5 Minutes</button>
+                    <button class="btn" data-value="600">10 Minutes</button>
+                    <button class="btn" data-value="1800">30 Minutes</button>
+                </div>
+            </div>
+
+            <div class="center">
+                <button class="btn btn-primary" onclick="setupTest()">Start Typing Test</button>
+            </div>
+        </div>
+
+        <!-- Test Screen -->
+        <div class="test-screen">
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-label">Time Left</div>
+                    <div class="stat-value" id="timeLeft">60</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Gross WPM</div>
+                    <div class="stat-value" id="grossWpm">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Net WPM</div>
+                    <div class="stat-value" id="netWpm">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Accuracy</div>
+                    <div class="stat-value" id="accuracy">100%</div>
+                </div>
+            </div>
+
+            <div class="test-container">
+                <div class="text-display" id="textDisplay"></div>
+                <textarea class="input-area" id="inputArea" placeholder="Start typing here to begin the test..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-submit" id="submitButton">Submit Test</button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="result-screen">
+            <div class="result-card">
+                <div class="result-title">🎉 Test Complete!</div>
+                <div class="result-stats">
+                    <div class="result-stat">
+                        <div class="result-stat-label">Gross WPM</div>
+                        <div class="result-stat-value" id="finalGrossWPM">0</div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="result-stat-label">Net WPM</div>
+                        <div class="result-stat-value" id="finalNetWPM">0</div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="result-stat-label">Accuracy</div>
+                        <div class="result-stat-value" id="finalAccuracy">0%</div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="result-stat-label">Total Words</div>
+                        <div class="result-stat-value" id="totalWords">0</div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="result-stat-label">Correct Words</div>
+                        <div class="result-stat-value" id="correctWords">0</div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="result-stat-label">Total Characters</div>
+                        <div class="result-stat-value" id="totalChars">0</div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="result-stat-label">Correct Characters</div>
+                        <div class="result-stat-value" id="correctChars">0</div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="result-stat-label">Time Taken</div>
+                        <div class="result-stat-value" id="timeTaken">0s</div>
+                    </div>
+                </div>
+                <div class="result-buttons">
+                    <button class="btn btn-primary" onclick="resetTest()">Try Again</button>
+                    <button class="btn btn-home" onclick="goHome()">Home</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
